@@ -5,6 +5,8 @@ if status is-interactive
   fish_add_path ~/.cargo/bin
   fish_add_path /opt/homebrew/bin
 
+  fish_add_path /opt/nvim-linux-x86_64/bin
+
   # These need to come after cargo so they take precidence over the uninstalled shims cargo adds!
   fish_add_path ~/.bin
   fish_add_path ~/.local/bin

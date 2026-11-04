@@ -3,6 +3,10 @@ import tea/platform
 
 set shell sh
 
+# Apt packages can be wildly out of date and the apt package in their repository
+# is unstable so doesn't work with some plugins. Installing from a download is
+# better
+
 tea:command nvim
   depends on [tea:platform:os "GNU/Linux", tea:command pip3] #, file "~/.config/nvim/init.vim"]
   do {
