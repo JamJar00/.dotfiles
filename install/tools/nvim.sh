@@ -22,6 +22,13 @@ install_nvim() {
     fi
   fi
 
+  ensure_link "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
+
   require_command nvim
   nvim --headless '+Lazy! sync' +qa
+
+  if is_macos && ! command -v pip3 >/dev/null 2>&1; then
+    brew_install python
+  fi
+  ensure_python_module pynvim
 }

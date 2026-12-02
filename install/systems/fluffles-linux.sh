@@ -16,5 +16,4 @@ install_terraform
 install_copilot
 install_rclone
 install_unityhub
-install_nmap
 install_unity_shim

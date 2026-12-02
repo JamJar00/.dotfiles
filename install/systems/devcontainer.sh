@@ -9,7 +9,5 @@ install_fish
 install_fish_config
 install_prompt
 change_shell
-install_nvim_config
-install_pynvim
 install_nvim
 install_pyright
