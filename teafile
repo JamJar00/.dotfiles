@@ -1,4 +1,5 @@
 import tea
+import tea/beta/apt
 import tea/beta/brew
 import tea/beta/pipx
 
@@ -13,12 +14,13 @@ import tools/copilot.tea
 import tools/docker.tea
 import tools/dotnet.tea
 import tools/fish.tea
+import tools/github-cli.tea
+import tools/libresprite.tea
 import tools/neovim.tea
 import tools/prompt.tea
 import tools/terraform.tea
 import tools/tree-sitter.tea
 import tools/rclone.tea
-import tools/rust-analyzer.tea
 import tools/spotify.tea
 import tools/unityhub.tea
 
@@ -89,7 +91,6 @@ task install
     group kubernetes,
     group terraform,
 
-    tea:command rust-analyzer,
     tea:brew:package minikube,
     tea:brew:package shellcheck,
     tea:brew:cask openvpn-connect,
@@ -104,7 +105,6 @@ task install
   depends on [
     group base,
 
-    tea:command rust-analyzer,
     tea:command spotify
   ]
 
@@ -149,13 +149,15 @@ task install
     tea:command aws,
     tea:command docker,
     tea:command dotnet,
-    tea:command rust-analyzer,
+    tea:command gh,
+    tea:command libresprite,
     tea:command spotify,
     tea:command terraform,
     tea:command copilot,
     tea:command rclone,
     tea:command unityhub,
     tea:pipx:package pyright,
+    tea:apt:package nmap,
 
     ~/.local/unity-shim/code
   ]
@@ -168,6 +170,14 @@ task install-wacom-tablet-drivers
   ]
 
   do {}
+end
+
+task clean-caches
+  do {
+    npm cache clean --force || true
+    rm -r ~/.cargo/registry/cache ~/.cargo/git || true
+    poetry cache clear --all
+  }
 end
 
 # Override for some scoop installs so that they depend on the right bucket

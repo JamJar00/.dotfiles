@@ -2,15 +2,15 @@ return {
   "neovim/nvim-lspconfig",
   version = "*",
   lazy = false,
-  dependencies = {
-    { "ms-jpq/coq_nvim", branch = "coq" },
-    { "ms-jpq/coq.artifacts", branch = "artifacts" },
-  },
+  -- dependencies = {
+    -- { "ms-jpq/coq_nvim", branch = "coq" },
+    -- { "ms-jpq/coq.artifacts", branch = "artifacts" },
+  -- },
   init = function()
     vim.g.coq_settings = {}
   end,
   config = function()
-    local coq = require('coq')
+    -- local coq = require('coq')
 
     -- Setup LSPs with lspconfig
     vim.lsp.enable("pyright")

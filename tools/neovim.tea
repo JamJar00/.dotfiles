@@ -20,6 +20,8 @@ tea:command nvim
     rm nvim-linux-x86_64.tar.gz
 
     echo 'export PATH="$PATH:/opt/nvim-linux-x86_64/bin"' >> ~/.bashrc
+    echo 'fish_add_path "/opt/nvim-linux-x86_64/bin"' >> ~/.config/fish/config.fish
+
 
     pip3 install pynvim
     nvim --headless +PlugInstall +qall
