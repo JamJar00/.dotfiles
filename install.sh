@@ -1,39 +1,20 @@
-if command -v tea 2>&1; then
-  tea install
-else
-  # Install dependencies (add-apt-repository)
-  sudo apt-get update
-  sudo apt-get install -y software-properties-common
+#!/usr/bin/env bash
+set -euo pipefail
 
-  # Fish
-  sudo add-apt-repository -y ppa:fish-shell/release-3
-  sudo apt-get update
-  sudo apt-get install fish -y
+DOTFILES_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 
-  # Fish config
-  mkdir ~/.config/fish
-  ln -s $(pwd)/config.fish ~/.config/fish/config.fish
+source "$DOTFILES_DIR/install/lib.sh"
 
-  # Prompt
-  mkdir -p ~/.local/bin
-  curl -L https://github.com/JamJar00/prompt/releases/download/v1.1.0/prompt -o ~/.local/bin/prompt
-  chmod +x ~/.local/bin/prompt
-
-  # Change shell
-  sudo chsh "$(id -un)" --shell "$(command -v fish)"
-
-  # Neovim
-  curl -LO https://github.com/neovim/neovim/releases/latest/download/nvim-linux-x86_64.tar.gz
-  sudo rm -rf /opt/nvim
-  sudo tar -C /opt -xzf nvim-linux-x86_64.tar.gz
-  rm nvim-linux-x86_64.tar.gz
-
-  pip3 install pynvim
-  nvim --headless +PlugInstall +qall
-
-  # Pyright
-  pip3 install pyright
-
-  # Neovim config
-  ln -s $(pwd)/nvim ~/.config/
+if (($#)); then
+  [[ $# == 2 && "$1" == --task ]] ||
+    fail "Usage: ./install.sh [--task wacom|clean-caches]"
+  case "$2" in
+    wacom|clean-caches) exec "$DOTFILES_DIR/install/tasks/$2.sh" ;;
+    *) fail "Unknown task '$2'. Available tasks: wacom, clean-caches" ;;
+  esac
 fi
+
+profile="$(detect_profile)"
+system_script="$DOTFILES_DIR/install/systems/$profile.sh"
+[[ -x "$system_script" ]] || fail "No install script configured for profile '$profile'"
+exec "$system_script"
