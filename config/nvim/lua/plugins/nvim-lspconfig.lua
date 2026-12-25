@@ -18,6 +18,13 @@ return {
     vim.lsp.enable("terraformls")
     vim.lsp.enable("csharp_ls")
 
+    vim.lsp.config("mise", {
+      cmd = { "mise", "lsp" },
+      filetypes = { "toml" },
+      root_markers = { "mise.toml", ".mise.toml" },
+    })
+    vim.lsp.enable("mise")
+
     -- This seems to keep triggering even though the file doesn't exist
     -- if vim.fn.filereadable(vim.fn.expand("~/Projects/tea-ls/target/debug/tea-ls")) then
       -- vim.lsp.config['tea-ls'] = {
