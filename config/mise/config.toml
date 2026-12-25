@@ -10,8 +10,8 @@ aws = "latest"
 node = "latest"
 
 [dotfiles]
-"~/.bashrc" = { mode = "symlink", source = "~/Projects/.dotfiles/bashrc" }
+"~/.bashrc" = { mode = "symlink", source = "~/Projects/.dotfiles/misc/bashrc" }
 "~/.config/fish/config.fish" = { mode = "symlink", source = "~/Projects/.dotfiles/config/fish/config.fish" }
 "~/.config/nvim" = { mode = "symlink", source = "~/Projects/.dotfiles/config/nvim" }
-"~/.gitconfig" = { mode = "template", source = "~/Projects/.dotfiles/gitconfig" }
-"~/.vimrc" = { mode = "symlink", source = "~/Projects/.dotfiles/vimrc" }
+"~/.gitconfig" = { mode = "template", source = "~/Projects/.dotfiles/misc/gitconfig" }
+"~/.vimrc" = { mode = "symlink", source = "~/Projects/.dotfiles/misc/vimrc" }
