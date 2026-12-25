@@ -2,9 +2,10 @@
 rclone = "latest"
 "pipx:pyright" = "latest"
 poetry = "latest"
+dotnet = "11"
 
 terraform = "latest"
-"dotnet:csharp-ls" = "0.26.0" # Beyond 0.26.0 they require .NET 11
+"dotnet:csharp-ls" = "0.30.0"
 
 shellcheck = "latest"
 terraform-ls = "latest"

@@ -7,7 +7,6 @@ source "$DOTFILES_DIR/install/bootstrap.sh"
 log "Installing Fluffles' tools"
 install_fish
 install_docker
-install_dotnet
 install_libresprite
 install_spotify
 install_unityhub

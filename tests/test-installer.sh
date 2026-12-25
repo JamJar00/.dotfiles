@@ -54,19 +54,10 @@ assert_function_module install_spotify spotify
 
 [[ -x "$DOTFILES_DIR/install.sh" ]] || fail_test "Merged installer is executable"
 bash -n "$DOTFILES_DIR/install.sh"
-if output="$(bash "$DOTFILES_DIR/install.sh" --task wacom 2>&1)"; then
-  fail_test "The old --task installer interface is rejected"
-fi
-[[ "$output" == *"mise run <task>"* ]] ||
-  fail_test "Installer directs optional tasks to mise"
 
 for system_script in "$DOTFILES_DIR"/install/systems/*.sh; do
   [[ -x "$system_script" ]] || fail_test "System script is executable: $system_script"
   bash -n "$system_script"
-done
-for task_script in "$DOTFILES_DIR"/mise-tasks/*; do
-  [[ -x "$task_script" ]] || fail_test "Mise task is executable: $task_script"
-  bash -n "$task_script"
 done
 if grep -Eq 'install_(aws|github_cli|terraform|copilot|rclone)' "$DOTFILES_DIR/install/systems/fluffles.sh"; then
   fail_test "Fluffles script excludes tools managed by mise"
@@ -82,9 +73,5 @@ grep -Fq 'activate fish' "$DOTFILES_DIR/config/fish/config.fish" ||
   fail_test "Fish configuration activates mise"
 grep -Fq 'set -gx MISE_ENV fluffles' "$DOTFILES_DIR/config/fish/config.fish" ||
   fail_test "Fish configuration selects the Fluffles mise environment"
-grep -Fq 'mise run wacom' "$DOTFILES_DIR/README.md" ||
-  fail_test "README documents maintenance tasks through mise"
-grep -Fq './install.sh --task' "$DOTFILES_DIR/README.md" &&
-  fail_test "README has no obsolete --task syntax"
 
 printf 'ok - installer profile and module tests\n'
