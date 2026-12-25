@@ -11,7 +11,7 @@ node = "latest"
 
 [dotfiles]
 "~/.bashrc" = { mode = "symlink", source = "~/Projects/.dotfiles/bashrc" }
-"~/.config/fish" = { mode = "symlink", source = "~/Projects/.dotfiles/config/fish" }
+"~/.config/fish/config.fish" = { mode = "symlink", source = "~/Projects/.dotfiles/config/fish/config.fish" }
 "~/.config/nvim" = { mode = "symlink", source = "~/Projects/.dotfiles/config/nvim" }
 "~/.gitconfig" = { mode = "template", source = "~/Projects/.dotfiles/gitconfig" }
 "~/.vimrc" = { mode = "symlink", source = "~/Projects/.dotfiles/vimrc" }
