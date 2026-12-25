@@ -9,6 +9,3 @@ automatically selects the devcontainer or matching host/OS system script.
 Runnable system scripts live in `install/systems/`. Each system script
 calls reusable tool installers from `install/tools/`, so the installed set and
 any system-specific custom steps are easy to edit independently.
-
-Optional maintenance tasks can be run with `mise run wacom` or
-`mise run clean-caches`.
