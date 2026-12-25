@@ -10,4 +10,3 @@ install_docker
 install_libresprite
 install_spotify
 install_unityhub
-install_unity_shim

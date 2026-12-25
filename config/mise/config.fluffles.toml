@@ -11,3 +11,9 @@ shellcheck = "latest"
 terraform-ls = "latest"
 tflint = "latest"
 tfsec = "latest"
+
+[dotfiles]
+# Unity checks for the existance of VS Code ('code') in the PATH to enable
+# creation of cs project files, so we create a shim to make it think it's
+# installed
+"~/.local/unity-shim/code" = { content = "", permissions = "711" }
