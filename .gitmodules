@@ -1,4 +1,0 @@
-[submodule "submodules/envbot"]
-	path = submodules/envbot
-	url = git@github.com:JamJar00/envbot.git
-	ignore = dirty

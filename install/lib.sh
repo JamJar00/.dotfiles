@@ -21,13 +21,6 @@ is_linux() {
   [[ "$(uname -s)" == Linux ]]
 }
 
-is_windows() {
-  case "$(uname -s)" in
-    MINGW*|MSYS*|CYGWIN*) return 0 ;;
-    *) return 1 ;;
-  esac
-}
-
 is_container() {
   [[ -f /.dockerenv || -f /run/.containerenv ]] && return 0
   local marker
@@ -48,22 +41,10 @@ detect_profile() {
     return
   fi
 
-  if is_macos; then
-    os=macos
-  elif is_windows; then
-    os=windows
-  elif is_linux; then
-    os=linux
-  else
-    fail "Unsupported operating system: $(uname -s)"
-  fi
-
-  case "$host:$os" in
-    FXJXWHJ0W0.local:macos|FXJXWHJ0W0:macos) printf '%s\n' macos ;;
-    FEATHERS:*) printf '%s\n' feathers ;;
-    FLUFFLES:linux) printf '%s\n' fluffles-linux ;;
-    FLUFFLES:windows) printf '%s\n' fluffles-windows ;;
-    *) fail "No install inventory configured for host '$host' ($os)" ;;
+  case "$host" in
+    FEATHERS) printf '%s\n' feathers ;;
+    FLUFFLES) printf '%s\n' fluffles ;;
+    *) fail "No install inventory configured for host '$host'" ;;
   esac
 }
 

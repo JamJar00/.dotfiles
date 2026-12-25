@@ -6,8 +6,4 @@ source "$DOTFILES_DIR/install/bootstrap.sh"
 
 log "Installing devcontainer tools"
 install_fish
-install_fish_config
-install_prompt
 change_shell
-install_nvim
-install_pyright

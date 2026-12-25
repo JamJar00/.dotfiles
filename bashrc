@@ -54,6 +54,19 @@ export PATH="$PATH:$HOME/.local/bin"
 
 export PATH="$PATH:$HOME/.bin"
 
+# Activate mise with the environment matching this machine profile
+if [[ -f /.dockerenv || -f /run/.containerenv || -n "${DEVCONTAINER:-}" || -n "${CODESPACES:-}" || -n "${REMOTE_CONTAINERS:-}" ]]; then
+  export MISE_ENV=devcontainer
+else
+  case "$(hostname -s 2>/dev/null || hostname)" in
+    FEATHERS) export MISE_ENV=feathers ;;
+    FLUFFLES) export MISE_ENV=fluffles ;;
+  esac
+fi
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate bash)"
+fi
+
 # Add mcfly
 command -v mcfly &> /dev/null && eval "$(mcfly init bash)"
 

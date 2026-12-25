@@ -8,4 +8,3 @@ source "$DOTFILES_DIR/install/lib.sh"
 for tool_file in "$DOTFILES_DIR"/install/tools/*.sh; do
   source "$tool_file"
 done
-source "$DOTFILES_DIR/install/groups/base.sh"

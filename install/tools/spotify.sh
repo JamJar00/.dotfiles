@@ -5,10 +5,6 @@ install_spotify() {
     brew_cask_install spotify
     return
   fi
-  if is_windows; then
-    ensure_winget_application spotify
-    return
-  fi
   if command -v spotify >/dev/null 2>&1; then
     return
   fi

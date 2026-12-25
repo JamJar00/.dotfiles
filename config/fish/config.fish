@@ -29,3 +29,18 @@ if status is-interactive
   end
 end
 fish_add_path "/opt/nvim-linux-x86_64/bin"
+
+if test -e /.dockerenv -o -e /run/.containerenv -o -n "$DEVCONTAINER" -o -n "$CODESPACES" -o -n "$REMOTE_CONTAINERS"
+  set -gx MISE_ENV devcontainer
+else
+  switch (hostname -s)
+    case FEATHERS
+      set -gx MISE_ENV feathers
+    case FLUFFLES
+      set -gx MISE_ENV fluffles
+  end
+end
+
+if test -x ~/.local/bin/mise
+  ~/.local/bin/mise activate fish | source
+end

@@ -1,0 +1,4 @@
+[tools]
+rclone = "latest"
+"pipx:pyright" = "latest"
+poetry = "latest"

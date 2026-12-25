@@ -1,0 +1,12 @@
+[tools]
+rclone = "latest"
+"pipx:pyright" = "latest"
+poetry = "latest"
+
+terraform = "latest"
+"dotnet:csharp-ls" = "0.26.0" # Beyond 0.26.0 they require .NET 11
+
+shellcheck = "latest"
+terraform-ls = "latest"
+tflint = "latest"
+tfsec = "latest"
